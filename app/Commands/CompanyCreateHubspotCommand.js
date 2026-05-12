@@ -2,8 +2,8 @@ import axios from "axios";
 
 export default {
 
-    name: 'hubspot-create',
-    description: 'Create Company in Hubspot',
+    name: 'hubspot-company-create',
+    description: 'Create Company in Hubspot (TF 09)',
     arguments: {
 
     },
@@ -15,6 +15,22 @@ export default {
             return;
         }
 
-        /** TF 09 */
+        const url = `https://api.hubapi.com/crm/v3/objects/companies`;
+
+        console.log(url);
+
+        const response = await axios.post(url, {
+            "properties": {
+                "name": "Empresa Teste Unifaat",
+                "address": "Avenida Juca Peçanha, 456",
+                "city": "Atibaia"
+            }
+        }, {
+            headers: {
+                'Authorization': `Bearer ${hubspotToken}`
+            }
+        });
+
+        console.log(response.data);
     }
 }
